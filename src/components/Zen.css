@@ -1,0 +1,317 @@
+.zen {
+  padding: 24px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.zen-card {
+  background: rgba(37, 37, 58, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.zen-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #e8e8ed;
+  margin: 0 0 6px 0;
+  text-align: center;
+}
+
+.zen-hint {
+  font-size: 12px;
+  color: #6b6b80;
+  margin: 0 0 24px 0;
+  text-align: center;
+}
+
+.zen-technique-label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.zen-technique-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: #9a9ab0;
+  letter-spacing: 0.02em;
+}
+
+.zen-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.zen-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e8e8ed;
+  text-align: left;
+  background-color: rgba(26, 26, 46, 0.95);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.zen-dropdown-trigger:hover:not(:disabled) {
+  border-color: rgba(124, 58, 237, 0.45);
+}
+
+.zen-dropdown-trigger:focus {
+  outline: none;
+  border-color: rgba(124, 58, 237, 0.6);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.zen-dropdown-trigger:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.zen-dropdown-value {
+  flex: 1;
+}
+
+.zen-dropdown-chevron {
+  font-size: 10px;
+  color: #9a9ab0;
+  transition: transform 0.2s;
+  margin-left: 8px;
+}
+
+.zen-dropdown-open .zen-dropdown-chevron {
+  transform: rotate(180deg);
+  color: #c4b5fd;
+}
+
+.zen-dropdown-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background-color: rgba(26, 26, 46, 0.98);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 10;
+  animation: zen-dropdown-in 0.15s ease-out;
+}
+
+@keyframes zen-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zen-dropdown-open .zen-dropdown-trigger {
+  border-radius: 14px 14px 0 0;
+  border-bottom-color: transparent;
+}
+
+.zen-dropdown-option {
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e8e8ed;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.zen-dropdown-option:hover {
+  background: rgba(124, 58, 237, 0.35);
+  color: #fff;
+}
+
+.zen-dropdown-option-selected {
+  background: rgba(124, 58, 237, 0.25);
+  color: #c4b5fd;
+}
+
+.zen-dropdown-option-selected:hover {
+  background: rgba(124, 58, 237, 0.45);
+  color: #fff;
+}
+
+.zen-dropdown-disabled .zen-dropdown-trigger {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.zen-circle-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 24px 0;
+  min-height: 200px;
+}
+
+.zen-circle {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(168, 85, 247, 0.35),
+    rgba(124, 58, 237, 0.2)
+  );
+  border: 2px solid rgba(124, 58, 237, 0.4);
+  box-shadow: 0 0 40px rgba(124, 58, 237, 0.15);
+  transition: transform 0.15s ease-out;
+}
+
+.zen-phase {
+  font-size: 20px;
+  font-weight: 600;
+  color: #c4b5fd;
+  text-align: center;
+  margin: 0 0 4px 0;
+}
+
+.zen-phase-hint {
+  font-size: 13px;
+  color: #6b6b80;
+  text-align: center;
+  margin: 0 0 8px 0;
+  font-style: italic;
+  min-height: 1.4em;
+}
+
+.zen-cycles {
+  font-size: 12px;
+  color: #6b6b80;
+  text-align: center;
+  margin: 0 0 20px 0;
+}
+
+.zen-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+}
+
+.zen-btn:hover {
+  transform: translateY(-1px);
+}
+
+.zen-btn:active {
+  transform: translateY(0);
+}
+
+.zen-btn-breathing {
+  background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
+}
+
+.zen-btn-breathing:hover {
+  box-shadow: 0 6px 22px rgba(124, 58, 237, 0.45);
+}
+
+.zen-btn-stop {
+  background: linear-gradient(135deg, #6b6b80 0%, #4b4b5c 100%);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.zen-btn-stop:hover {
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
+}
+
+.zen-sound .zen-hint {
+  margin-bottom: 16px;
+}
+
+.zen-volume-label {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.zen-volume-text {
+  display: block;
+  font-size: 12px;
+  color: #9a9ab0;
+  margin-bottom: 8px;
+}
+
+.zen-volume {
+  width: 100%;
+  height: 8px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  outline: none;
+}
+
+.zen-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
+}
+
+.zen-volume::-webkit-slider-thumb:hover {
+  box-shadow: 0 2px 12px rgba(124, 58, 237, 0.5);
+}
+
+.zen-volume::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
+}
+
+.zen-btn-sound {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e8e8ed;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.zen-btn-sound:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.zen-btn-sound-on {
+  background: rgba(124, 58, 237, 0.25);
+  border-color: rgba(124, 58, 237, 0.4);
+  color: #c4b5fd;
+}
+
+.zen-btn-sound-on:hover {
+  background: rgba(124, 58, 237, 0.35);
+}

@@ -1,0 +1,61 @@
+{
+  "name": "time-break",
+  "version": "1.0.0",
+  "description": "Десктопное приложение: напоминания о разминке при работе за компьютером",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron": "electron .",
+    "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron:build": "vite build && electron-builder",
+    "icon:resize": "node scripts/resize-icon.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "active-win": "^7.7.2",
+    "electron-store": "^8.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.0",
+    "concurrently": "^8.2.2",
+    "electron": "^40.6.0",
+    "electron-builder": "^26.8.1",
+    "vite": "^7.3.1",
+    "wait-on": "^7.2.0",
+    "sharp": "^0.33.2",
+    "png-to-ico": "^2.1.0"
+  },
+  "build": {
+    "appId": "com.timebreak.app",
+    "productName": "Time Break",
+    "forceCodeSigning": false,
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "icon/**/*"
+    ],
+    "asarUnpack": [
+      "icon/**"
+    ],
+    "extraResources": [
+      { "from": "icon", "to": "icon", "filter": ["**/*"] }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon/icon.ico"
+    },
+    "nsis": {
+      "shortcutName": "Time Break",
+      "installerIcon": "icon/icon.ico",
+      "uninstallerIcon": "icon/icon.ico"
+    }
+  }
+}
