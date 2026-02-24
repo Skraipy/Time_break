@@ -210,8 +210,6 @@ export default function Zen() {
   const technique = TECHNIQUES.find((t) => t.id === techniqueId) || TECHNIQUES[0];
   const { phase, scale, cycleCount } = useBreathing(running, technique.phases);
   const { start: startSound, stop: stopSound } = useCalmMelody(volumeRef);
-
-  // Файлы из сборки: положите в public/ — zen-melody.mp3, zen-melody-2.mp3 и т.д.
   const ZEN_MELODY_FILES = [
     './zen-melody.mp3',
     './zen-melody-2.mp3',

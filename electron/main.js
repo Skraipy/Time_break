@@ -1,5 +1,14 @@
 const { app, BrowserWindow, Tray, Menu, Notification, powerMonitor, nativeImage, ipcMain, globalShortcut } = require('electron');
 const path = require('path');
+
+// При автозапуске (например из shell:startup) CWD может быть не папка приложения —
+// из-за этого Chromium не находит ICU data (icudtl.dat) и выдаёт ERROR: Invalid file descriptor to ICU data.
+if (app.isPackaged && process.platform === 'win32') {
+  try {
+    process.chdir(path.dirname(process.execPath));
+  } catch (_) {}
+}
+
 const Store = require('electron-store');
 
 app.disableHardwareAcceleration();
@@ -23,6 +32,7 @@ const BREAK_TIPS = [
   'Наклоны в стороны',
   'Вращения плечами',
   'Глубокий вдох и выдох 3 раза',
+  // добавлять советы
 ];
 
 const APP_NAME = 'Time Break';
@@ -70,7 +80,7 @@ function getIconDir() {
   return iconDir;
 }
 
-/** Возвращает NativeImage для иконки приложения (окно, уведомления). */
+
 function getAppIconImage() {
   const fs = require('fs');
   const iconPath = getAppIconPath();
@@ -85,7 +95,7 @@ function getAppIconImage() {
   return img.isEmpty() ? null : img;
 }
 
-// 1x1 blue pixel PNG (valid, works everywhere)
+// это замена иконки если не прогрузилась или баг
 const TRAY_ICON_BASE64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 
 function createTrayIcon() {
@@ -286,6 +296,7 @@ function quitApp() {
 }
 
 ipcMain.handle('get-settings', () => (store ? store.store : {}));
+ipcMain.handle('get-random-break-tip', () => getRandomTip());
 ipcMain.handle('get-timer-state', () => ({
   activeSeconds,
   workLimitSeconds: store ? store.get('work_limit_minutes', 60) * 60 : 3600,

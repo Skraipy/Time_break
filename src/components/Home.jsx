@@ -1,19 +1,6 @@
 import { useState, useEffect } from 'react';
 import './Home.css';
 
-const BREAK_TIPS = [
-  'Закройте глаза на 20 секунд',
-  'Посмотрите вдаль 30 секунд',
-  'Потянитесь вверх и в стороны',
-  'Сделайте вращения головой',
-  'Массаж шеи и плеч',
-  'Моргайте 10 раз быстро',
-  'Встаньте и пройдитесь',
-  'Наклоны в стороны',
-  'Вращения плечами',
-  'Глубокий вдох и выдох 3 раза',
-];
-
 function formatTime(seconds) {
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
@@ -22,7 +9,7 @@ function formatTime(seconds) {
 
 export default function Home() {
   const [timerState, setTimerState] = useState(null);
-  const [tip] = useState(() => BREAK_TIPS[Math.floor(Math.random() * BREAK_TIPS.length)]);
+  const [tip, setTip] = useState(null);
 
   const refresh = async () => {
     if (window.electronAPI?.getTimerState) {
@@ -35,6 +22,12 @@ export default function Home() {
     refresh();
     const id = setInterval(refresh, 1000);
     return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    if (window.electronAPI?.getRandomBreakTip) {
+      window.electronAPI.getRandomBreakTip().then(setTip).catch(() => setTip(null));
+    }
   }, []);
 
   const togglePause = async () => {
@@ -108,7 +101,7 @@ export default function Home() {
 
       <div className="home-tip-card">
         <span className="home-tip-icon">💡</span>
-        <span className="home-tip-text">{tip}</span>
+        <span className="home-tip-text">{tip ?? '…'}</span>
       </div>
     </div>
   );

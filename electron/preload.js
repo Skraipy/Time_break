@@ -2,6 +2,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('electronAPI', {
   getSettings: () => ipcRenderer.invoke('get-settings'),
+  getRandomBreakTip: () => ipcRenderer.invoke('get-random-break-tip'),
   saveSettings: (settings) => ipcRenderer.invoke('save-settings', settings),
   getTimerState: () => ipcRenderer.invoke('get-timer-state'),
   setPause: (paused) => ipcRenderer.invoke('set-pause', paused),
